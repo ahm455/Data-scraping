@@ -16,11 +16,11 @@ while True:
 
     with open("scraped_data.csv", "a") as file:
         writer = csv.writer(file)
+        writer.writerow(["----------------------------------------------------------------"])
 
         for t in titles:
             text = t.text.strip()
             if topic in text.lower():
                 current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                writer.writerow(["----------------------------------------------------------------"])
                 writer.writerow([current_time, text])
     time.sleep(600)
